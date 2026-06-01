@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de análisis de contenido digital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Matomo -->
+    <script>
+        var _paq = window._paq = window._paq || [];
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
+        (function() {
+            var u="https://datasocialmarco2026.matomo.cloud/";
+            _paq.push(['setTrackerUrl', u+'matomo.php']);
+            _paq.push(['setSiteId', '1']);
+            var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+            g.async=true; g.src='https://cdn.matomo.cloud/datasocialmarco2026.matomo.cloud/matomo.js'; s.parentNode.insertBefore(g,s);
+        })();
+    </script>
+    <!-- End Matomo Code -->
+
+</head>
+<body>
+
+    <div class="layout">
+
+        <!-- Menú lateral -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>DataSocial</h2>
+                <p>Panel de análisis</p>
+            </div>
+
+            <nav>
+                <a href="#inicio">Inicio</a>
+                <a href="#analisis">Análisis</a>
+                <a href="#simulador">Simulador</a>
+                <a href="#estadisticas">Estadísticas</a>
+                <a href="#recomendaciones">Recomendaciones</a>
+            </nav>
+        </aside>
+
+        <!-- Contenido principal -->
+        <main class="contenido">
+
+            <!-- Inicio -->
+            <section class="hero" id="inicio">
+                <div>
+                    <span class="badge">Análisis de contenido digital</span>
+                    <h1>Convierte tus ideas en estrategias con datos</h1>
+                    <p>
+                        Analiza el posible rendimiento de tus publicaciones antes de compartirlas
+                        y toma decisiones basadas en indicadores como alcance, visualizaciones,
+                        interacción y engagement.
+                    </p>
+
+                    <div class="hero-botones">
+                        <a href="#simulador" class="btn btn-principal">Iniciar análisis</a>
+                        <a href="#recomendaciones" class="btn btn-secundario">Ver recomendaciones</a>
+                    </div>
+                </div>
+
+                <div class="panel-resumen">
+                    <h3>Resumen del sistema</h3>
+                    <p>Evalúa tus publicaciones antes de subirlas.</p>
+
+                    <div class="mini-metrica">
+                        <span>Plataformas</span>
+                        <strong>4</strong>
+                    </div>
+
+                    <div class="mini-metrica">
+                        <span>Tipos de contenido</span>
+                        <strong>5</strong>
+                    </div>
+
+                    <div class="mini-metrica">
+                        <span>Métricas estimadas</span>
+                        <strong>5</strong>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tarjetas de resumen -->
+            <section class="cards">
+                <div class="card">
+                    <h3>Análisis de plataforma</h3>
+                    <p>Compara el comportamiento estimado en Instagram, TikTok, Facebook y YouTube.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Evaluación de contenido</h3>
+                    <p>Analiza formatos como videos cortos, imágenes, historias, carruseles y publicaciones informativas.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Estimación de interacción</h3>
+                    <p>Obtén métricas aproximadas de alcance, likes, comentarios y compartidos.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Recomendaciones automáticas</h3>
+                    <p>Recibe sugerencias para mejorar la estrategia antes de publicar contenido.</p>
+                </div>
+            </section>
+
+            <!-- Análisis -->
+            <section class="seccion" id="analisis">
+                <div class="titulo-seccion">
+                    <h2>Factores que influyen en el rendimiento</h2>
+                    <p>
+                        El rendimiento de una publicación puede variar según las características
+                        del contenido y la forma en que se publica.
+                    </p>
+                </div>
+
+                <div class="factores">
+                    <div>
+                        <h4>Tipo de contenido</h4>
+                        <p>Los videos cortos y carruseles suelen generar mayor atención visual.</p>
+                    </div>
+
+                    <div>
+                        <h4>Frecuencia</h4>
+                        <p>Publicar con constancia aumenta la presencia digital del perfil.</p>
+                    </div>
+
+                    <div>
+                        <h4>Tendencias</h4>
+                        <p>El uso de música, hashtags o temas populares puede mejorar el alcance.</p>
+                    </div>
+
+                    <div>
+                        <h4>Plataforma</h4>
+                        <p>Cada red social tiene un comportamiento distinto de consumo e interacción.</p>
+                    </div>
+
+                    <div>
+                        <h4>Duración</h4>
+                        <p>Los contenidos breves suelen ser más fáciles de consumir y compartir.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Simulador -->
+            <section class="seccion simulador-grid" id="simulador">
+
+                <div class="formulario-card">
+                    <h2>Generar análisis</h2>
+                    <p>Ingresa los datos de la publicación para obtener una estimación de impacto.</p>
+
+                    <form method="POST">
+                        <label>Plataforma</label>
+                        <select name="plataforma" required>
+                            <option value="Instagram">Instagram</option>
+                            <option value="TikTok">TikTok</option>
+                            <option value="Facebook">Facebook</option>
+                            <option value="YouTube">YouTube</option>
+                        </select>
+
+                        <label>Tipo de contenido</label>
+                        <select name="tipo_contenido" required>
+                            <option value="Video corto">Video corto</option>
+                            <option value="Imagen o fotografía">Imagen o fotografía</option>
+                            <option value="Historia">Historia</option>
+                            <option value="Carrusel">Carrusel</option>
+                            <option value="Publicación informativa">Publicación informativa</option>
+                        </select>
+
+                        <label>Frecuencia de publicación</label>
+                        <select name="frecuencia" required>
+                            <option value="Todos los días">Todos los días</option>
+                            <option value="3 a 4 veces por semana">3 a 4 veces por semana</option>
+                            <option value="1 o 2 veces por semana">1 o 2 veces por semana</option>
+                            <option value="Casi nunca">Casi nunca</option>
+                        </select>
+
+                        <label>Duración del contenido</label>
+                        <select name="duracion" required>
+                            <option value="Corta">Corta</option>
+                            <option value="Media">Media</option>
+                            <option value="Larga">Larga</option>
+                        </select>
+
+                        <label>¿Usa tendencias, música popular o hashtags?</label>
+                        <select name="tendencias" required>
+                            <option value="Sí">Sí</option>
+                            <option value="No">No</option>
+                        </select>
+
+                        <button type="submit">Generar análisis</button>
+                    </form>
+                </div>
+
+                <div class="info-card">
+                    <h3>¿Qué calcula el sistema?</h3>
+                    <p>
+                        El sistema utiliza las opciones seleccionadas para estimar el posible impacto
+                        de una publicación en redes sociales.
+                    </p>
+
+                    <ul>
+                        <li>Alcance estimado</li>
+                        <li>Visualizaciones</li>
+                        <li>Likes</li>
+                        <li>Comentarios</li>
+                        <li>Compartidos</li>
+                        <li>Nivel de engagement</li>
+                    </ul>
+                </div>
+
+            </section>
+
+            {% if resultado %}
+            <!-- Resultados -->
+            <section class="seccion resultados" id="resultados">
+                <div class="titulo-seccion">
+                    <h2>Resultados del análisis</h2>
+                    <p>Estos datos representan una estimación del posible rendimiento de la publicación.</p>
+                </div>
+
+                <div class="metricas">
+                    <div>
+                        <span>Alcance</span>
+                        <h3>{{ resultado.alcance }}</h3>
+                    </div>
+
+                    <div>
+                        <span>Visualizaciones</span>
+                        <h3>{{ resultado.visualizaciones }}</h3>
+                    </div>
+
+                    <div>
+                        <span>Likes</span>
+                        <h3>{{ resultado.likes }}</h3>
+                    </div>
+
+                    <div>
+                        <span>Comentarios</span>
+                        <h3>{{ resultado.comentarios }}</h3>
+                    </div>
+
+                    <div>
+                        <span>Compartidos</span>
+                        <h3>{{ resultado.compartidos }}</h3>
+                    </div>
+                </div>
+
+                <div class="diagnostico">
+                    <h3>Nivel de engagement: {{ resultado.nivel }}</h3>
+                    <p>{{ resultado.recomendacion }}</p>
+                </div>
+            </section>
+
+            <!-- Estadísticas -->
+            <section class="seccion" id="estadisticas">
+                <div class="titulo-seccion">
+                    <h2>Estadísticas visuales</h2>
+                    <p>Las gráficas permiten interpretar mejor los resultados obtenidos.</p>
+                </div>
+
+                <div class="graficas-dashboard">
+                    <div class="grafica-card grande">
+                        <h3>Comparación general de métricas</h3>
+                        <canvas id="graficaBarras"></canvas>
+                    </div>
+
+                    <div class="grafica-card">
+                        <h3>Distribución de interacción</h3>
+                        <canvas id="graficaPastel"></canvas>
+                    </div>
+
+                    <div class="grafica-card">
+                        <h3>Engagement estimado</h3>
+                        <canvas id="graficaDona"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <script>
+                const alcance = {{ resultado.alcance }};
+                const visualizaciones = {{ resultado.visualizaciones }};
+                const likes = {{ resultado.likes }};
+                const comentarios = {{ resultado.comentarios }};
+                const compartidos = {{ resultado.compartidos }};
+                const porcentaje = {{ resultado.porcentaje }};
+
+                new Chart(document.getElementById("graficaBarras"), {
+                    type: "bar",
+                    data: {
+                        labels: ["Alcance", "Visualizaciones", "Likes", "Comentarios", "Compartidos"],
+                        datasets: [{
+                            label: "Resultados estimados",
+                            data: [alcance, visualizaciones, likes, comentarios, compartidos],
+                            backgroundColor: ["#0f766e", "#2563eb", "#22c55e", "#f59e0b", "#ef4444"]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        }
+                    }
+                });
+
+                new Chart(document.getElementById("graficaPastel"), {
+                    type: "pie",
+                    data: {
+                        labels: ["Likes", "Comentarios", "Compartidos"],
+                        datasets: [{
+                            data: [likes, comentarios, compartidos],
+                            backgroundColor: ["#22c55e", "#f59e0b", "#ef4444"]
+                        }]
+                    },
+                    options: {
+                        responsive: true
+                    }
+                });
+
+                new Chart(document.getElementById("graficaDona"), {
+                    type: "doughnut",
+                    data: {
+                        labels: ["Engagement", "Restante"],
+                        datasets: [{
+                            data: [porcentaje, 100 - porcentaje],
+                            backgroundColor: ["#0f766e", "#e5e7eb"]
+                        }]
+                    },
+                    options: {
+                        responsive: true
+                    }
+                });
+            </script>
+            {% endif %}
+
+            <!-- Recomendaciones -->
+            <section class="seccion recomendaciones" id="recomendaciones">
+                <div class="titulo-seccion">
+                    <h2>Recomendaciones para mejorar tu contenido</h2>
+                    <p>
+                        Estas sugerencias ayudan a fortalecer la estrategia digital antes de publicar.
+                    </p>
+                </div>
+
+                <div class="lista-recomendaciones">
+                    <div>
+                        <h3>Usar videos cortos</h3>
+                        <p>Los videos breves captan la atención rápidamente y pueden generar mayor alcance.</p>
+                    </div>
+
+                    <div>
+                        <h3>Publicar de forma constante</h3>
+                        <p>Una frecuencia estable ayuda a mantener activo el perfil y mejora la presencia digital.</p>
+                    </div>
+
+                    <div>
+                        <h3>Aprovechar tendencias</h3>
+                        <p>El uso de hashtags, música popular o temas actuales puede aumentar la visibilidad.</p>
+                    </div>
+
+                    <div>
+                        <h3>Analizar resultados</h3>
+                        <p>Comparar métricas permite identificar qué tipo de contenido funciona mejor.</p>
+                    </div>
+
+                    <div>
+                        <h3>Elegir la plataforma adecuada</h3>
+                        <p>Cada red social tiene un público distinto, por lo que conviene adaptar la estrategia.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>
